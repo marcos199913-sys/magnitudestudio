@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Magnitude Studio de Beleza</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Poppins', sans-serif; background: #0b0b0b; color: #fff; }
+
+    header {
+      height: 90vh;
+      background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.9)), url('https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9');
+      background-size: cover;
+      background-position: center;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+    }
+
+    header h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 48px;
+      color: #d4af37;
+    }
+
+    header p { margin: 15px 0; font-size: 18px; }
+
+    .btn {
+      background: #d4af37;
+      color: #000;
+      padding: 12px 28px;
+      border-radius: 30px;
+      text-decoration: none;
+      font-weight: 500;
+      transition: 0.3s;
+      border: none;
+      cursor: pointer;
+    }
+
+    .btn:hover { opacity: 0.8; }
+
+    nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background: rgba(0,0,0,0.8);
+      display: flex;
+      justify-content: center;
+      gap: 30px;
+      padding: 15px;
+      z-index: 1000;
+    }
+
+    nav a { color: #fff; text-decoration: none; }
+
+    section { padding: 80px 20px; max-width: 1100px; margin: auto; }
+
+    h2 {
+      font-family: 'Playfair Display', serif;
+      color: #d4af37;
+      margin-bottom: 30px;
+      text-align: center;
+    }
+
+    .services {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: #141414;
+      padding: 25px;
+      border-radius: 15px;
+      transition: 0.3s;
+      border: 1px solid rgba(212,175,55,0.2);
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      border-color: #d4af37;
+    }
+
+    .reviews {
+      text-align: center;
+      font-style: italic;
+      opacity: 0.9;
+      margin: 10px 0;
+    }
+
+    form { max-width: 500px; margin: auto; }
+
+    input {
+      width: 100%;
+      padding: 12px;
+      margin: 10px 0;
+      border-radius: 8px;
+      border: none;
+    }
+
+    footer {
+      text-align: center;
+      padding: 30px;
+      background: #000;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="#">Início</a>
+  <a href="#servicos">Serviços</a>
+  <a href="#avaliacoes">Avaliações</a>
+  <a href="#agendamento">Agendamento</a>
+  <a href="#contato">Contato</a>
+</nav>
+
+<header>
+  <h1>Magnitude Studio de Beleza</h1>
+  <p>Luxo, sofisticação e excelência em cada detalhe</p>
+  <a href="#agendamento" class="btn">Agendar Horário</a>
+</header>
+
+<section id="servicos">
+  <h2>Serviços Premium</h2>
+  <div class="services">
+    <div class="card">Corte & Estilo Personalizado</div>
+    <div class="card">Escova Profissional</div>
+    <div class="card">Hidratação de Alta Performance</div>
+    <div class="card">Manicure & Pedicure Premium</div>
+  </div>
+</section>
+
+<section id="avaliacoes">
+  <h2>Experiência dos Clientes</h2>
+  <p class="reviews">“Atendimento impecável, profissionais maravilhosos e resultado perfeito.”</p>
+  <p class="reviews">“Ambiente lindo e atendimento de excelência!”</p>
+  <p class="reviews">⭐ Avaliação 5.0 no Google</p>
+</section>
+
+<section id="agendamento">
+  <h2>Agendamento Exclusivo</h2>
+  <form onsubmit="enviarWhats(event)">
+    <input type="text" id="nome" placeholder="Seu nome" required>
+    <input type="text" id="servico" placeholder="Serviço desejado" required>
+    <input type="date" id="data" required>
+    <input type="time" id="hora" required>
+    <button class="btn" type="submit">Confirmar via WhatsApp</button>
+  </form>
+</section>
+
+<section id="contato">
+  <h2>Localização</h2>
+  <p>Rua 7, Chácara 327, Loja 02 - Vicente Pires, Brasília - DF</p>
+  <p>(61) 99651-1901</p>
+  <p>Aberto até 19h</p>
+</section>
+
+<footer>
+  <p>© 2026 Magnitude Studio de Beleza • Todos os direitos reservados</p>
+</footer>
+
+<script>
+function enviarWhats(event) {
+  event.preventDefault();
+  const nome = document.getElementById('nome').value;
+  const servico = document.getElementById('servico').value;
+  const data = document.getElementById('data').value;
+  const hora = document.getElementById('hora').value;
+
+  const mensagem = `Olá, meu nome é ${nome}. Gostaria de agendar ${servico} para o dia ${data} às ${hora}.`;
+  const telefone = "5561996511901";
+
+  window.open(`https://wa.me/${telefone}?text=${encodeURIComponent(mensagem)}`, '_blank');
+}
+</script>
+
+</body>
+</html>
